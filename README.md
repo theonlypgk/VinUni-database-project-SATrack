@@ -152,7 +152,7 @@ Practice is tracked by the **number of wrong answers per question type** rather 
 
 ### ERD (Crow's Foot, preliminary)
 
-![SATrack ERD](erd.png)
+![SATrack ERD](docs/erd/erd.png)
 
 ### Design notes
 
