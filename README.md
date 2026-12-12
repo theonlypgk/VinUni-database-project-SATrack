@@ -1,1 +1,0 @@
-# VinUni-database-project-SATrack
