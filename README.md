@@ -2,7 +2,7 @@
 
 COMP3030 Databases and Database Systems, Final Group Project, Fall 2026, VinUni
 
-**Team:** SATrack · **Repository:** VinUni-database-project-SATrack
+**Team:** Nghịch tử DS · **Repository:** VinUni-database-project-SATrack
 
 ## 📌 Project Title
 
