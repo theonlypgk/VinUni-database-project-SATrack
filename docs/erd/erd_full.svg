@@ -1,0 +1,364 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1032 1012" width="1032" height="1012" font-family="Liberation Sans, Arial, sans-serif" font-size="12.5">
+<rect width="100%" height="100%" fill="white"/>
+<path d="M270,53.5 L220,53.5" fill="none" stroke="#222" stroke-width="1.3" stroke-dasharray="6 4"/>
+<path d="M379.0,111 L379.0,170" fill="none" stroke="#222" stroke-width="1.3" stroke-dasharray="6 4"/>
+<path d="M214,233.5 L264,233.5" fill="none" stroke="#222" stroke-width="1.3" stroke-dasharray="6 4"/>
+<path d="M544,225.0 L494,225.0" fill="none" stroke="#222" stroke-width="1.3" stroke-dasharray="6 4"/>
+<path d="M379.0,342 L379.0,380" fill="none" stroke="#222" stroke-width="1.3" stroke-dasharray="6 4"/>
+<path d="M927.0,274 L927.0,380" fill="none" stroke="#222" stroke-width="1.3" stroke-dasharray="6 4"/>
+<path d="M762,452.0 L812,452.0" fill="none" stroke="#222" stroke-width="1.3"/>
+<path d="M105.0,518 L105.0,624" fill="none" stroke="#222" stroke-width="1.3" stroke-dasharray="6 4"/>
+<path d="M214,696.0 L264,696.0" fill="none" stroke="#222" stroke-width="1.3"/>
+<path d="M379.0,586 L379.0,624" fill="none" stroke="#222" stroke-width="1.3"/>
+<path d="M927.0,569 L927.0,690.94 L768,690.94" fill="none" stroke="#222" stroke-width="1.3"/>
+<path d="M470,534 L527.04,534 L527.04,690.94 L562,690.94" fill="none" stroke="#222" stroke-width="1.3"/>
+<path d="M470,554 L506.8,554 L506.8,870.5 L562,870.5" fill="none" stroke="#222" stroke-width="1.3"/>
+<path d="M790.0,166.0 L653.0,166.0 L653.0,194" fill="none" stroke="#222" stroke-width="1.3"/>
+<path d="M790.0,166.0 L927.0,166.0 L927.0,194" fill="none" stroke="#222" stroke-width="1.3"/>
+<path d="M790.0,144 L790.0,166.0" fill="none" stroke="#222" stroke-width="1.3"/>
+<path d="M782.64,870.5 L782.64,791.0 L836,791.0" fill="none" stroke="#222" stroke-width="1.3"/>
+<path d="M782.64,870.5 L782.64,941.5 L836,941.5" fill="none" stroke="#222" stroke-width="1.3"/>
+<path d="M744,870.5 L782.64,870.5" fill="none" stroke="#222" stroke-width="1.3"/>
+<rect x="14" y="14" width="182" height="62" rx="0" fill="white"/>
+<path d="M14,14 H196 V36 H14 Z" fill="#dbe5f1"/>
+<rect x="14" y="14" width="182" height="62" rx="0" fill="none" stroke="#222" stroke-width="1.3"/>
+<path d="M14,36 H196" stroke="#222" stroke-width="1"/>
+<text x="105.0" y="29.5" text-anchor="middle" font-weight="bold">CONTACT_PHONES</text>
+<text x="21" y="50.5" font-weight="bold" font-size="10.5">PK</text>
+<text x="64" y="50.5" text-decoration="underline">phone_enc</text>
+<text x="21" y="67.5" font-weight="bold" font-size="10.5">FK</text>
+<text x="64" y="67.5">contact_id</text>
+<rect x="288" y="14" width="182" height="79" rx="0" fill="white"/>
+<path d="M288,14 H470 V36 H288 Z" fill="#dbe5f1"/>
+<rect x="288" y="14" width="182" height="79" rx="0" fill="none" stroke="#222" stroke-width="1.3"/>
+<path d="M288,36 H470" stroke="#222" stroke-width="1"/>
+<text x="379.0" y="29.5" text-anchor="middle" font-weight="bold">CONTACTS</text>
+<text x="295" y="50.5" font-weight="bold" font-size="10.5">PK</text>
+<text x="338" y="50.5" text-decoration="underline">contact_id</text>
+<text x="295" y="67.5" font-weight="bold" font-size="10.5"></text>
+<text x="338" y="67.5">full_name</text>
+<text x="295" y="84.5" font-weight="bold" font-size="10.5"></text>
+<text x="338" y="84.5">email_enc</text>
+<rect x="699.0" y="14" width="182" height="130" rx="0" fill="white"/>
+<path d="M699.0,14 H881.0 V36 H699.0 Z" fill="#dbe5f1"/>
+<rect x="699.0" y="14" width="182" height="130" rx="0" fill="none" stroke="#222" stroke-width="1.3"/>
+<path d="M699.0,36 H881.0" stroke="#222" stroke-width="1"/>
+<text x="790.0" y="29.5" text-anchor="middle" font-weight="bold">USERS</text>
+<text x="706.0" y="50.5" font-weight="bold" font-size="10.5">PK</text>
+<text x="749.0" y="50.5" text-decoration="underline">user_id</text>
+<text x="706.0" y="67.5" font-weight="bold" font-size="10.5">UK</text>
+<text x="749.0" y="67.5">username</text>
+<text x="706.0" y="84.5" font-weight="bold" font-size="10.5"></text>
+<text x="749.0" y="84.5">password_hash</text>
+<text x="706.0" y="101.5" font-weight="bold" font-size="10.5"></text>
+<text x="749.0" y="101.5">salt</text>
+<text x="706.0" y="118.5" font-weight="bold" font-size="10.5"></text>
+<text x="749.0" y="118.5">is_admin</text>
+<text x="706.0" y="135.5" font-weight="bold" font-size="10.5"></text>
+<text x="749.0" y="135.5">is_active</text>
+<rect x="14" y="194" width="182" height="79" rx="0" fill="white"/>
+<path d="M14,194 H196 V216 H14 Z" fill="#dbe5f1"/>
+<rect x="14" y="194" width="182" height="79" rx="0" fill="none" stroke="#222" stroke-width="1.3"/>
+<path d="M14,216 H196" stroke="#222" stroke-width="1"/>
+<text x="105.0" y="209.5" text-anchor="middle" font-weight="bold">CHANNELS</text>
+<text x="21" y="230.5" font-weight="bold" font-size="10.5">PK</text>
+<text x="64" y="230.5" text-decoration="underline">channel_id</text>
+<text x="21" y="247.5" font-weight="bold" font-size="10.5">UK</text>
+<text x="64" y="247.5">channel_name</text>
+<text x="21" y="264.5" font-weight="bold" font-size="10.5"></text>
+<text x="64" y="264.5">channel_type</text>
+<rect x="288" y="194" width="182" height="130" rx="0" fill="white"/>
+<path d="M288,194 H470 V216 H288 Z" fill="#dbe5f1"/>
+<rect x="288" y="194" width="182" height="130" rx="0" fill="none" stroke="#222" stroke-width="1.3"/>
+<path d="M288,216 H470" stroke="#222" stroke-width="1"/>
+<text x="379.0" y="209.5" text-anchor="middle" font-weight="bold">INQUIRIES</text>
+<text x="295" y="230.5" font-weight="bold" font-size="10.5">PK</text>
+<text x="338" y="230.5" text-decoration="underline">inquiry_id</text>
+<text x="295" y="247.5" font-weight="bold" font-size="10.5">FK</text>
+<text x="338" y="247.5">contact_id</text>
+<text x="295" y="264.5" font-weight="bold" font-size="10.5">FK</text>
+<text x="338" y="264.5">channel_id</text>
+<text x="295" y="281.5" font-weight="bold" font-size="10.5">FK</text>
+<text x="338" y="281.5">assigned_to</text>
+<text x="295" y="298.5" font-weight="bold" font-size="10.5"></text>
+<text x="338" y="298.5">inquired_on</text>
+<text x="295" y="315.5" font-weight="bold" font-size="10.5"></text>
+<text x="338" y="315.5">status</text>
+<rect x="562" y="194" width="182" height="62" rx="0" fill="white"/>
+<path d="M562,194 H744 V216 H562 Z" fill="#dbe5f1"/>
+<rect x="562" y="194" width="182" height="62" rx="0" fill="none" stroke="#222" stroke-width="1.3"/>
+<path d="M562,216 H744" stroke="#222" stroke-width="1"/>
+<text x="653.0" y="209.5" text-anchor="middle" font-weight="bold">CONSULTANTS</text>
+<text x="569" y="230.5" font-weight="bold" font-size="10.5">PK,FK</text>
+<text x="612" y="230.5" text-decoration="underline">user_id</text>
+<text x="569" y="247.5" font-weight="bold" font-size="10.5"></text>
+<text x="612" y="247.5">max_open_inquiries</text>
+<rect x="836" y="194" width="182" height="62" rx="0" fill="white"/>
+<path d="M836,194 H1018 V216 H836 Z" fill="#dbe5f1"/>
+<rect x="836" y="194" width="182" height="62" rx="0" fill="none" stroke="#222" stroke-width="1.3"/>
+<path d="M836,216 H1018" stroke="#222" stroke-width="1"/>
+<text x="927.0" y="209.5" text-anchor="middle" font-weight="bold">TUTORS</text>
+<text x="843" y="230.5" font-weight="bold" font-size="10.5">PK,FK</text>
+<text x="886" y="230.5" text-decoration="underline">user_id</text>
+<text x="843" y="247.5" font-weight="bold" font-size="10.5"></text>
+<text x="886" y="247.5">subject</text>
+<rect x="14" y="404" width="182" height="96" rx="0" fill="white"/>
+<path d="M14,404 H196 V426 H14 Z" fill="#dbe5f1"/>
+<rect x="14" y="404" width="182" height="96" rx="0" fill="none" stroke="#222" stroke-width="1.3"/>
+<path d="M14,426 H196" stroke="#222" stroke-width="1"/>
+<text x="105.0" y="419.5" text-anchor="middle" font-weight="bold">QUESTION_TYPES</text>
+<text x="21" y="440.5" font-weight="bold" font-size="10.5">PK</text>
+<text x="64" y="440.5" text-decoration="underline">type_id</text>
+<text x="21" y="457.5" font-weight="bold" font-size="10.5">UK</text>
+<text x="64" y="457.5">section</text>
+<text x="21" y="474.5" font-weight="bold" font-size="10.5">UK</text>
+<text x="64" y="474.5">type_name</text>
+<text x="21" y="491.5" font-weight="bold" font-size="10.5"></text>
+<text x="64" y="491.5">category</text>
+<rect x="288" y="404" width="182" height="164" rx="0" fill="white"/>
+<path d="M288,404 H470 V426 H288 Z" fill="#dbe5f1"/>
+<rect x="288" y="404" width="182" height="164" rx="0" fill="none" stroke="#222" stroke-width="1.3"/>
+<path d="M288,426 H470" stroke="#222" stroke-width="1"/>
+<text x="379.0" y="419.5" text-anchor="middle" font-weight="bold">STUDENTS</text>
+<text x="295" y="440.5" font-weight="bold" font-size="10.5">PK</text>
+<text x="338" y="440.5" text-decoration="underline">student_id</text>
+<text x="295" y="457.5" font-weight="bold" font-size="10.5">FK</text>
+<text x="338" y="457.5">inquiry_id</text>
+<text x="295" y="474.5" font-weight="bold" font-size="10.5"></text>
+<text x="338" y="474.5">full_name</text>
+<text x="295" y="491.5" font-weight="bold" font-size="10.5"></text>
+<text x="338" y="491.5">grad_year</text>
+<text x="295" y="508.5" font-weight="bold" font-size="10.5"></text>
+<text x="338" y="508.5">target_score</text>
+<text x="295" y="525.5" font-weight="bold" font-size="10.5"></text>
+<text x="338" y="525.5">status</text>
+<text x="295" y="542.5" font-weight="bold" font-size="10.5"></text>
+<text x="338" y="542.5">hof_consent</text>
+<text x="295" y="559.5" font-weight="bold" font-size="10.5"></text>
+<text x="338" y="559.5">hof_visible</text>
+<rect x="562" y="404" width="182" height="96" rx="0" fill="white"/>
+<path d="M562,404 H744 V426 H562 Z" fill="#dbe5f1"/>
+<rect x="562" y="404" width="182" height="96" rx="0" fill="none" stroke="#222" stroke-width="1.3"/>
+<path d="M562,426 H744" stroke="#222" stroke-width="1"/>
+<text x="653.0" y="419.5" text-anchor="middle" font-weight="bold">COURSES</text>
+<text x="569" y="440.5" font-weight="bold" font-size="10.5">PK</text>
+<text x="612" y="440.5" text-decoration="underline">course_id</text>
+<text x="569" y="457.5" font-weight="bold" font-size="10.5">UK</text>
+<text x="612" y="457.5">course_name</text>
+<text x="569" y="474.5" font-weight="bold" font-size="10.5"></text>
+<text x="612" y="474.5">subject</text>
+<text x="569" y="491.5" font-weight="bold" font-size="10.5"></text>
+<text x="612" y="491.5">level</text>
+<rect x="836" y="404" width="182" height="147" rx="13" fill="white"/>
+<path d="M836,426 V417 Q836,404 849,404 H1005 Q1018,404 1018,417 V426 Z" fill="#dbe5f1"/>
+<rect x="836" y="404" width="182" height="147" rx="13" fill="none" stroke="#222" stroke-width="1.3"/>
+<path d="M836,426 H1018" stroke="#222" stroke-width="1"/>
+<text x="927.0" y="419.5" text-anchor="middle" font-weight="bold">CLASSES</text>
+<text x="843" y="440.5" font-weight="bold" font-size="10.5">PK,FK</text>
+<text x="886" y="440.5" text-decoration="underline">course_id</text>
+<text x="843" y="457.5" font-weight="bold" font-size="10.5">PK</text>
+<text x="886" y="457.5" text-decoration="underline">start_date</text>
+<text x="843" y="474.5" font-weight="bold" font-size="10.5">PK</text>
+<text x="886" y="474.5" text-decoration="underline">section_no</text>
+<text x="843" y="491.5" font-weight="bold" font-size="10.5">FK</text>
+<text x="886" y="491.5">tutor_id</text>
+<text x="843" y="508.5" font-weight="bold" font-size="10.5"></text>
+<text x="886" y="508.5">fee</text>
+<text x="843" y="525.5" font-weight="bold" font-size="10.5"></text>
+<text x="886" y="525.5">max_size</text>
+<text x="843" y="542.5" font-weight="bold" font-size="10.5"></text>
+<text x="886" y="542.5">ended_on</text>
+<rect x="14" y="648" width="182" height="96" rx="0" fill="white"/>
+<path d="M14,648 H196 V670 H14 Z" fill="#dbe5f1"/>
+<rect x="14" y="648" width="182" height="96" rx="0" fill="none" stroke="#222" stroke-width="1.3"/>
+<path d="M14,670 H196" stroke="#222" stroke-width="1"/>
+<text x="105.0" y="663.5" text-anchor="middle" font-weight="bold">TESTS</text>
+<text x="21" y="684.5" font-weight="bold" font-size="10.5">PK</text>
+<text x="64" y="684.5" text-decoration="underline">test_id</text>
+<text x="21" y="701.5" font-weight="bold" font-size="10.5">FK</text>
+<text x="64" y="701.5">type_id</text>
+<text x="21" y="718.5" font-weight="bold" font-size="10.5">UK</text>
+<text x="64" y="718.5">test_name</text>
+<text x="21" y="735.5" font-weight="bold" font-size="10.5"></text>
+<text x="64" y="735.5">num_questions</text>
+<rect x="288" y="648" width="182" height="96" rx="13" fill="white"/>
+<path d="M288,670 V661 Q288,648 301,648 H457 Q470,648 470,661 V670 Z" fill="#dbe5f1"/>
+<rect x="288" y="648" width="182" height="96" rx="13" fill="none" stroke="#222" stroke-width="1.3"/>
+<path d="M288,670 H470" stroke="#222" stroke-width="1"/>
+<text x="379.0" y="663.5" text-anchor="middle" font-weight="bold">ATTEMPTS</text>
+<text x="295" y="684.5" font-weight="bold" font-size="10.5">PK,FK</text>
+<text x="338" y="684.5" text-decoration="underline">student_id</text>
+<text x="295" y="701.5" font-weight="bold" font-size="10.5">PK,FK</text>
+<text x="338" y="701.5" text-decoration="underline">test_id</text>
+<text x="295" y="718.5" font-weight="bold" font-size="10.5"></text>
+<text x="338" y="718.5">taken_on</text>
+<text x="295" y="735.5" font-weight="bold" font-size="10.5"></text>
+<text x="338" y="735.5">wrong_count</text>
+<rect x="562" y="648" width="182" height="113" rx="13" fill="white"/>
+<path d="M562,670 V661 Q562,648 575,648 H731 Q744,648 744,661 V670 Z" fill="#dbe5f1"/>
+<rect x="562" y="648" width="182" height="113" rx="13" fill="none" stroke="#222" stroke-width="1.3"/>
+<path d="M562,670 H744" stroke="#222" stroke-width="1"/>
+<text x="653.0" y="663.5" text-anchor="middle" font-weight="bold">ENROLLMENTS</text>
+<text x="569" y="684.5" font-weight="bold" font-size="10.5">PK,FK</text>
+<text x="612" y="684.5" text-decoration="underline">student_id</text>
+<text x="569" y="701.5" font-weight="bold" font-size="10.5">PK,FK</text>
+<text x="612" y="701.5" text-decoration="underline">course_id</text>
+<text x="569" y="718.5" font-weight="bold" font-size="10.5">PK,FK</text>
+<text x="612" y="718.5" text-decoration="underline">start_date</text>
+<text x="569" y="735.5" font-weight="bold" font-size="10.5">PK,FK</text>
+<text x="612" y="735.5" text-decoration="underline">section_no</text>
+<text x="569" y="752.5" font-weight="bold" font-size="10.5"></text>
+<text x="612" y="752.5">enrolled_on</text>
+<rect x="836" y="743" width="182" height="96" rx="13" fill="white"/>
+<path d="M836,765 V756 Q836,743 849,743 H1005 Q1018,743 1018,756 V765 Z" fill="#dbe5f1"/>
+<rect x="836" y="743" width="182" height="96" rx="13" fill="none" stroke="#222" stroke-width="1.3"/>
+<path d="M836,765 H1018" stroke="#222" stroke-width="1"/>
+<text x="927.0" y="758.5" text-anchor="middle" font-weight="bold">OFFICIAL_RESULTS</text>
+<text x="843" y="779.5" font-weight="bold" font-size="10.5">PK,FK</text>
+<text x="886" y="779.5" text-decoration="underline">student_id</text>
+<text x="843" y="796.5" font-weight="bold" font-size="10.5">PK</text>
+<text x="886" y="796.5" text-decoration="underline">taken_on</text>
+<text x="843" y="813.5" font-weight="bold" font-size="10.5"></text>
+<text x="886" y="813.5">rw_score</text>
+<text x="843" y="830.5" font-weight="bold" font-size="10.5"></text>
+<text x="886" y="830.5">math_score</text>
+<rect x="836" y="885" width="182" height="113" rx="13" fill="white"/>
+<path d="M836,907 V898 Q836,885 849,885 H1005 Q1018,885 1018,898 V907 Z" fill="#dbe5f1"/>
+<rect x="836" y="885" width="182" height="113" rx="13" fill="none" stroke="#222" stroke-width="1.3"/>
+<path d="M836,907 H1018" stroke="#222" stroke-width="1"/>
+<text x="927.0" y="900.5" text-anchor="middle" font-weight="bold">MOCK_RESULTS</text>
+<text x="843" y="921.5" font-weight="bold" font-size="10.5">PK,FK</text>
+<text x="886" y="921.5" text-decoration="underline">student_id</text>
+<text x="843" y="938.5" font-weight="bold" font-size="10.5">PK</text>
+<text x="886" y="938.5" text-decoration="underline">mock_name</text>
+<text x="843" y="955.5" font-weight="bold" font-size="10.5">PK</text>
+<text x="886" y="955.5" text-decoration="underline">taken_on</text>
+<text x="843" y="972.5" font-weight="bold" font-size="10.5"></text>
+<text x="886" y="972.5">rw_score</text>
+<text x="843" y="989.5" font-weight="bold" font-size="10.5"></text>
+<text x="886" y="989.5">math_score</text>
+<rect x="562" y="805.5" width="182" height="130" rx="13" fill="white"/>
+<path d="M562,827.5 V818.5 Q562,805.5 575,805.5 H731 Q744,805.5 744,818.5 V827.5 Z" fill="#dbe5f1"/>
+<rect x="562" y="805.5" width="182" height="130" rx="13" fill="none" stroke="#222" stroke-width="1.3"/>
+<path d="M562,827.5 H744" stroke="#222" stroke-width="1"/>
+<text x="653.0" y="821.0" text-anchor="middle" font-weight="bold">RESULTS</text>
+<text x="569" y="842.0" font-weight="bold" font-size="10.5">PK,FK</text>
+<text x="612" y="842.0" text-decoration="underline">student_id</text>
+<text x="569" y="859.0" font-weight="bold" font-size="10.5">PK</text>
+<text x="612" y="859.0" text-decoration="underline">exam_name</text>
+<text x="569" y="876.0" font-weight="bold" font-size="10.5">PK</text>
+<text x="612" y="876.0" text-decoration="underline">taken_on</text>
+<text x="569" y="893.0" font-weight="bold" font-size="10.5"></text>
+<text x="612" y="893.0">result_kind</text>
+<text x="569" y="910.0" font-weight="bold" font-size="10.5"></text>
+<text x="612" y="910.0">rw_score</text>
+<text x="569" y="927.0" font-weight="bold" font-size="10.5"></text>
+<text x="612" y="927.0">math_score</text>
+<rect x="14" y="891" width="324.48" height="107" fill="#fafafa" stroke="#bbb"/>
+<path d="M24,907 H60" stroke="#222" stroke-width="1.3"/>
+<text x="70" y="911" font-size="11">identifying relationship</text>
+<path d="M24,926 H60" stroke="#222" stroke-width="1.3" stroke-dasharray="6 4"/>
+<text x="70" y="930" font-size="11">non-identifying relationship</text>
+<rect x="28" y="939" width="28" height="12" rx="5" fill="#dbe5f1" stroke="#222"/>
+<text x="70" y="949" font-size="11">ID-dependent entity</text>
+<circle cx="42" cy="964" r="7" fill="white" stroke="#222" stroke-width="1.2"/>
+<path d="M37,959 L47,969 M37,969 L47,959" stroke="#222"/>
+<text x="70" y="968" font-size="11">exclusive subtypes, by result_kind</text>
+<circle cx="42" cy="983" r="7" fill="white" stroke="#222" stroke-width="1.2"/>
+<text x="70" y="987" font-size="11">inclusive subtypes</text>
+<path d="M288,53.5 L270,53.5" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M280,47.5 L280,59.5" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M274,47.5 L274,59.5" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M196,53.5 L220,53.5" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M196,60.5 L209,53.5 L196,46.5" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M214,59.5 L214,47.5" stroke="#222" stroke-width="1.3" fill="none"/>
+<text x="242.0" y="42.5" text-anchor="middle" font-size="11" font-style="italic" stroke="white" stroke-width="4" paint-order="stroke">has</text>
+<path d="M379.0,93 L379.0,111" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M373.0,101 L385.0,101" stroke="#222" stroke-width="1.3" fill="none"/>
+<circle cx="379.0" cy="108" r="4.5" stroke="#222" stroke-width="1.3" fill="white"/>
+<path d="M379.0,194 L379.0,170" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M386.0,194 L379.0,181 L372.0,194" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M385.0,176 L373.0,176" stroke="#222" stroke-width="1.3" fill="none"/>
+<text x="388.0" y="145.5" text-anchor="start" font-size="11" font-style="italic" stroke="white" stroke-width="4" paint-order="stroke">makes</text>
+<path d="M196,233.5 L214,233.5" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M204,239.5 L204,227.5" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M210,239.5 L210,227.5" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M288,233.5 L264,233.5" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M288,226.5 L275,233.5 L288,240.5" stroke="#222" stroke-width="1.3" fill="none"/>
+<circle cx="269" cy="233.5" r="4.5" stroke="#222" stroke-width="1.3" fill="white"/>
+<text x="242.0" y="222.5" text-anchor="middle" font-size="11" font-style="italic" stroke="white" stroke-width="4" paint-order="stroke">brings</text>
+<path d="M562,225.0 L544,225.0" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M554,219.0 L554,231.0" stroke="#222" stroke-width="1.3" fill="none"/>
+<circle cx="547" cy="225.0" r="4.5" stroke="#222" stroke-width="1.3" fill="white"/>
+<path d="M470,225.0 L494,225.0" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M470,232.0 L483,225.0 L470,218.0" stroke="#222" stroke-width="1.3" fill="none"/>
+<circle cx="489" cy="225.0" r="4.5" stroke="#222" stroke-width="1.3" fill="white"/>
+<text x="516.0" y="214.0" text-anchor="middle" font-size="11" font-style="italic" stroke="white" stroke-width="4" paint-order="stroke">handles</text>
+<path d="M379.0,324 L379.0,342" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M373.0,332 L385.0,332" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M373.0,338 L385.0,338" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M379.0,404 L379.0,380" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M386.0,404 L379.0,391 L372.0,404" stroke="#222" stroke-width="1.3" fill="none"/>
+<circle cx="379.0" cy="385" r="4.5" stroke="#222" stroke-width="1.3" fill="white"/>
+<text x="388.0" y="366.0" text-anchor="start" font-size="11" font-style="italic" stroke="white" stroke-width="4" paint-order="stroke">leads to</text>
+<path d="M927.0,256 L927.0,274" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M921.0,264 L933.0,264" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M921.0,270 L933.0,270" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M927.0,404 L927.0,380" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M934.0,404 L927.0,391 L920.0,404" stroke="#222" stroke-width="1.3" fill="none"/>
+<circle cx="927.0" cy="385" r="4.5" stroke="#222" stroke-width="1.3" fill="white"/>
+<text x="936.0" y="332.0" text-anchor="start" font-size="11" font-style="italic" stroke="white" stroke-width="4" paint-order="stroke">teaches</text>
+<path d="M744,452.0 L762,452.0" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M752,458.0 L752,446.0" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M758,458.0 L758,446.0" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M836,452.0 L812,452.0" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M836,445.0 L823,452.0 L836,459.0" stroke="#222" stroke-width="1.3" fill="none"/>
+<circle cx="817" cy="452.0" r="4.5" stroke="#222" stroke-width="1.3" fill="white"/>
+<text x="790.0" y="441.0" text-anchor="middle" font-size="11" font-style="italic" stroke="white" stroke-width="4" paint-order="stroke">opens</text>
+<path d="M105.0,500 L105.0,518" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M99.0,508 L111.0,508" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M99.0,514 L111.0,514" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M105.0,648 L105.0,624" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M112.0,648 L105.0,635 L98.0,648" stroke="#222" stroke-width="1.3" fill="none"/>
+<circle cx="105.0" cy="629" r="4.5" stroke="#222" stroke-width="1.3" fill="white"/>
+<text x="114.0" y="576.0" text-anchor="start" font-size="11" font-style="italic" stroke="white" stroke-width="4" paint-order="stroke">covers</text>
+<path d="M196,696.0 L214,696.0" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M204,702.0 L204,690.0" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M210,702.0 L210,690.0" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M288,696.0 L264,696.0" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M288,689.0 L275,696.0 L288,703.0" stroke="#222" stroke-width="1.3" fill="none"/>
+<circle cx="269" cy="696.0" r="4.5" stroke="#222" stroke-width="1.3" fill="white"/>
+<text x="242.0" y="685.0" text-anchor="middle" font-size="11" font-style="italic" stroke="white" stroke-width="4" paint-order="stroke">taken in</text>
+<path d="M379.0,568 L379.0,586" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M373.0,576 L385.0,576" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M373.0,582 L385.0,582" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M379.0,648 L379.0,624" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M386.0,648 L379.0,635 L372.0,648" stroke="#222" stroke-width="1.3" fill="none"/>
+<circle cx="379.0" cy="629" r="4.5" stroke="#222" stroke-width="1.3" fill="white"/>
+<text x="388.0" y="610.0" text-anchor="start" font-size="11" font-style="italic" stroke="white" stroke-width="4" paint-order="stroke">makes</text>
+<path d="M927.0,551 L927.0,569" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M921.0,559 L933.0,559" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M921.0,565 L933.0,565" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M744,690.94 L768,690.94" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M744,697.94 L757,690.94 L744,683.94" stroke="#222" stroke-width="1.3" fill="none"/>
+<circle cx="763" cy="690.94" r="4.5" stroke="#222" stroke-width="1.3" fill="white"/>
+<text x="936.0" y="593" text-anchor="start" font-size="11" font-style="italic" stroke="white" stroke-width="4" paint-order="stroke">has</text>
+
+<path d="M478,540 L478,528" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M484,540 L484,528" stroke="#222" stroke-width="1.3" fill="none"/>
+
+<path d="M562,683.94 L549,690.94 L562,697.94" stroke="#222" stroke-width="1.3" fill="none"/>
+<circle cx="543" cy="690.94" r="4.5" stroke="#222" stroke-width="1.3" fill="white"/>
+<text x="533.04" y="612.47" text-anchor="start" font-size="11" font-style="italic" stroke="white" stroke-width="4" paint-order="stroke">enrolls</text>
+
+<path d="M478,560 L478,548" stroke="#222" stroke-width="1.3" fill="none"/>
+<path d="M484,560 L484,548" stroke="#222" stroke-width="1.3" fill="none"/>
+
+<path d="M562,863.5 L549,870.5 L562,877.5" stroke="#222" stroke-width="1.3" fill="none"/>
+<circle cx="543" cy="870.5" r="4.5" stroke="#222" stroke-width="1.3" fill="white"/>
+<text x="500.8" y="830.5" text-anchor="end" font-size="11" font-style="italic" stroke="white" stroke-width="4" paint-order="stroke">sits</text>
+<circle cx="790.0" cy="166.0" r="11" fill="white" stroke="#222" stroke-width="1.3"/>
+<circle cx="782.64" cy="870.5" r="11" fill="white" stroke="#222" stroke-width="1.3"/>
+<path d="M774.84,862.7 L790.4399999999999,878.3 M774.84,878.3 L790.4399999999999,862.7" stroke="#222" stroke-width="1.3"/>
+<text x="797.64" y="874.5" font-size="11" font-style="italic" stroke="white" stroke-width="4" paint-order="stroke">result_kind</text>
+</svg>
