@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% from "_macros.html" import status, pager %}
+{% block title %}Enrollment{% endblock %}
+{% block content %}<h1>Students and enrollment</h1>
+<form class="panel d-flex flex-wrap gap-2 align-items-end"><div><label class="form-label" for="q">Name starts with</label><input class="form-control" id="q" name="q" value="{{ request.args.get('q', '') }}"></div>
+  <div><label class="form-label" for="status">Status</label><select class="form-select" id="status" name="status"><option value="">Any</option>{% for s in ('active', 'alumni') %}<option{{ ' selected' if request.args.get('status') == s }}>{{ s }}</option>{% endfor %}</select></div>
+  <button class="btn btn-primary">Search</button></form>
+<div class="panel"><table class="table table-sm"><thead><tr><th>Student</th><th>Contact</th><th class="num">Graduates</th><th class="num">Target</th><th>Status</th></tr></thead><tbody>
+  {% for s in students %}<tr><td><a href="{{ url_for('.student', student_id=s.student_id) }}">{{ s.full_name }}</a></td><td>{{ s.contact }}</td><td class="num">{{ s.grad_year }}</td><td class="num">{{ s.target_score or '' }}</td><td>{{ status(s.status) }}</td></tr>
+  {% else %}<tr><td colspan="5">No students match.</td></tr>{% endfor %}</tbody></table>{{ pager(page, pages, total) }}</div>{% endblock %}

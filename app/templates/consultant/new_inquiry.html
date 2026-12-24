@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf %}
+{% block title %}Add inquiry{% endblock %}
+{% block content %}
+<div class="panel mx-auto" style="max-width: 34rem"><h1>Add inquiry</h1>
+<p class="text-secondary">If the phone number is already known, the inquiry is added to that contact and the name and email can stay empty. A former student who comes back needs no inquiry: open Enrollment instead.</p>
+<form method="post">{{ csrf() }}
+  <label class="form-label" for="phone">Phone number</label><input class="form-control mb-3" id="phone" name="phone" inputmode="tel" required>
+  <label class="form-label" for="full_name">Contact name</label><input class="form-control mb-3" id="full_name" name="full_name" maxlength="100">
+  <label class="form-label" for="email">Email (optional)</label><input class="form-control mb-3" id="email" name="email" type="email" maxlength="254">
+  <label class="form-label" for="channel_id">Channel</label><select class="form-select mb-3" id="channel_id" name="channel_id" required><option value="">Choose a channel</option>
+    {% for c in channels %}<option value="{{ c.channel_id }}">{{ c.channel_name }}</option>{% endfor %}</select>
+  <label class="form-label" for="inquired_on">Date</label><input class="form-control mb-3" id="inquired_on" name="inquired_on" type="date" max="{{ today }}" value="{{ today }}" required>
+  <button class="btn btn-primary">Add inquiry</button>
+</form></div>
+{% endblock %}

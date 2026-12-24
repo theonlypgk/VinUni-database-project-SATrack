@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf, status, pager %}
+{% block title %}Inquiries{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center"><h1>Inquiries</h1>
+  <a class="btn btn-primary mb-3" href="{{ url_for('.new_inquiry') }}">Add inquiry</a></div>
+<div class="mb-3 d-flex gap-2">
+  <a class="btn btn-sm btn-outline-secondary{{ ' active' if request.args.get('owner') == 'queue' }}" href="{{ url_for('.inquiries', owner='queue') }}">Queue ({{ counts.queue }})</a>
+  <a class="btn btn-sm btn-outline-secondary{{ ' active' if request.args.get('owner') == g.user.user_id | string }}" href="{{ url_for('.inquiries', owner=g.user.user_id) }}">Mine ({{ counts.mine }} open)</a>
+  <a class="btn btn-sm btn-outline-secondary{{ ' active' if not request.args }}" href="{{ url_for('.inquiries') }}">All</a>
+</div>
+<form class="panel row g-2 align-items-end mx-0">
+  <div class="col-md-3"><label class="form-label" for="q">Name or phone</label><input class="form-control" id="q" name="q" value="{{ request.args.get('q', '') }}"></div>
+  <div class="col-md-2"><label class="form-label" for="status">Status</label><select class="form-select" id="status" name="status"><option value="">Any</option>
+    {% for s in ('new', 'consulted', 'enrolled', 'dropped', 'no_reply') %}<option{{ ' selected' if request.args.get('status') == s }}>{{ s }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><label class="form-label" for="channel">Channel</label><select class="form-select" id="channel" name="channel"><option value="">Any</option>
+    {% for c in channels %}<option value="{{ c.channel_id }}"{{ ' selected' if request.args.get('channel') == c.channel_id | string }}>{{ c.channel_name }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><label class="form-label" for="owner">Consultant</label><select class="form-select" id="owner" name="owner"><option value="">Any</option><option value="queue"{{ ' selected' if request.args.get('owner') == 'queue' }}>In the queue</option>
+    {% for s in staff %}<option value="{{ s.user_id }}"{{ ' selected' if request.args.get('owner') == s.user_id | string }}>{{ s.username }}</option>{% endfor %}</select></div>
+  <div class="col-md-3"><label class="form-label" for="sort">Sort</label><select class="form-select" id="sort" name="sort">
+    {% for value, label in (('newest', 'Newest first'), ('oldest', 'Oldest first'), ('name', 'Name'), ('channel', 'Channel')) %}<option value="{{ value }}"{{ ' selected' if sort == value }}>{{ label }}</option>{% endfor %}</select></div>
+  <div class="col-md-2"><label class="form-label" for="from">From</label><input class="form-control" type="date" id="from" name="from" value="{{ request.args.get('from', '') }}"></div>
+  <div class="col-md-2"><label class="form-label" for="to">To</label><input class="form-control" type="date" id="to" name="to" value="{{ request.args.get('to', '') }}"></div>
+  <div class="col-md-3"><button class="btn btn-primary">Search</button> <a class="btn btn-outline-secondary" href="{{ url_for('.inquiries') }}">Clear</a></div>
+</form>
+<div class="panel"><div class="table-responsive"><table class="table table-sm align-middle">
+  <thead><tr><th>Date</th><th>Contact</th><th>Channel</th><th>Status</th><th>Consultant</th><th></th></tr></thead><tbody>
+  {% for i in inquiries %}{% set waiting = i.status == 'new' and not i.assigned_to %}
+  <tr{% if waiting and i.age > 1 %} class="late"{% endif %}><td>{{ i.inquired_on | day }}</td>
+    <td><a href="{{ url_for('.inquiry', inquiry_id=i.inquiry_id) }}">{{ i.full_name or "deleted contact" }}</a></td><td>{{ i.channel_name }}</td><td>{{ status(i.status) }}</td>
+    <td>{{ i.consultant or ('waiting ' ~ i.age ~ (' day' if i.age == 1 else ' days')) }}</td>
+    <td class="text-end">{% if waiting %}<form class="inline" method="post" action="{{ url_for('.inquiry_action', inquiry_id=i.inquiry_id, action='claim') }}">{{ csrf() }}<button class="btn btn-sm btn-primary">Claim</button></form>{% endif %}</td></tr>
+  {% else %}<tr><td colspan="6">No inquiries match.</td></tr>{% endfor %}</tbody></table></div>
+  {{ pager(page, pages, total) }}</div>
+{% endblock %}

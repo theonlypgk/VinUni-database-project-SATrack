@@ -1,0 +1,44 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf, status, class_options %}
+{% block title %}{{ item.full_name or "Closed inquiry" }}{% endblock %}
+{% block content %}
+{% macro act(action, label, style='outline-secondary', confirm='') %}<form class="inline" method="post" action="{{ url_for('.inquiry_action', inquiry_id=item.inquiry_id, action=action) }}"{% if confirm %} data-confirm="{{ confirm }}"{% endif %}>{{ csrf() }}<button class="btn btn-sm btn-{{ style }}">{{ label }}</button></form>{% endmacro %}
+{% set mine = item.assigned_to == g.user.user_id %}
+<h1>{{ item.full_name or "Deleted contact" }} {{ status(item.status) }}</h1>
+<div class="row"><div class="col-lg-6">
+  <div class="panel"><h2>Inquiry</h2>
+    <p>Received on {{ item.inquired_on | day }}. Handled by {{ item.consultant or "no one yet" }}.</p>
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      {% if item.status == 'new' and not item.assigned_to %}{{ act('claim', 'Claim', 'primary') }}{% endif %}
+      {% if mine and item.status == 'new' %}{{ act('consulted', 'Mark as consulted', 'primary') }}{% endif %}
+      {% if mine and item.status == 'new' and item.age >= 14 %}{{ act('no-reply', 'Close: no reply', 'outline-danger', 'Close this inquiry? A contact who never replied is deleted.') }}{% endif %}
+      {% if mine and item.status == 'consulted' %}{{ act('dropped', 'Drop', 'outline-danger', 'Drop this inquiry? This cannot be undone.') }}{% endif %}
+    </div>
+    {% if mine and item.status == 'new' and item.age < 14 %}<p class="text-secondary small">With no reply, this inquiry can be closed 14 days after its date.</p>{% endif %}
+    <form class="row g-2 align-items-end" method="post" action="{{ url_for('.inquiry_action', inquiry_id=item.inquiry_id, action='edit') }}">{{ csrf() }}
+      <div class="col-8"><label class="form-label" for="channel_id">Channel</label><select class="form-select form-select-sm" id="channel_id" name="channel_id">
+        {% for c in channels %}<option value="{{ c.channel_id }}"{{ ' selected' if c.channel_id == item.channel_id }}>{{ c.channel_name }}</option>{% endfor %}</select></div>
+      <div class="col-2"><button class="btn btn-sm btn-outline-secondary">Save</button></div></form></div>
+  {% if item.contact_id %}<div class="panel"><h2>All inquiries from this contact</h2><table class="table table-sm"><tbody>
+    {% for h in history %}<tr><td><a href="{{ url_for('.inquiry', inquiry_id=h.inquiry_id) }}">{{ h.inquired_on | day }}</a></td><td>{{ h.channel_name }}</td><td>{{ status(h.status) }}</td></tr>{% endfor %}</tbody></table>
+    {% if students %}<h2 class="mt-3">Students</h2><table class="table table-sm"><tbody>{% for s in students %}<tr><td><a href="{{ url_for('.student', student_id=s.student_id) }}">{{ s.full_name }}</a></td><td>{{ status(s.status) }}</td></tr>{% endfor %}</tbody></table>{% endif %}</div>{% endif %}
+</div><div class="col-lg-6">{% if item.contact_id %}<div class="panel"><h2>Contact</h2>
+  <form method="post" class="row g-2 align-items-end mb-3" action="{{ url_for('.contact_action', contact_id=item.contact_id, action='edit') }}">{{ csrf() }}<input type="hidden" name="inquiry_id" value="{{ item.inquiry_id }}">
+    <div class="col-5"><label class="form-label" for="full_name">Name</label><input class="form-control form-control-sm" id="full_name" name="full_name" value="{{ item.full_name }}" maxlength="100" required></div>
+    <div class="col-5"><label class="form-label" for="email">Email</label><input class="form-control form-control-sm" id="email" name="email" type="email" value="{{ item.email or '' }}"></div>
+    <div class="col-2"><button class="btn btn-sm btn-outline-secondary">Save</button></div></form>
+  <table class="table table-sm align-middle"><tbody>{% for p in phones %}<tr><td>{{ p.number }}</td><td class="text-end">{% if phones | length > 1 %}<form class="inline" method="post" data-confirm="Delete this phone number?" action="{{ url_for('.contact_action', contact_id=item.contact_id, action='delete-phone') }}">{{ csrf() }}<input type="hidden" name="inquiry_id" value="{{ item.inquiry_id }}"><input type="hidden" name="phone_id" value="{{ p.id }}"><button class="btn btn-sm btn-outline-danger">Delete</button></form>{% endif %}</td></tr>{% endfor %}</tbody></table>
+  <form method="post" class="d-flex gap-2 mt-3" action="{{ url_for('.contact_action', contact_id=item.contact_id, action='add-phone') }}">{{ csrf() }}<input type="hidden" name="inquiry_id" value="{{ item.inquiry_id }}">
+    <input class="form-control form-control-sm" name="phone" aria-label="New phone number" placeholder="Another number" required><button class="btn btn-sm btn-outline-secondary">Add</button></form></div>{% endif %}</div></div>
+{% if mine and item.status == 'consulted' %}
+<div class="panel"><h2>Enroll from this inquiry</h2><p class="text-secondary">Fill one row per student. A student who takes Math and Verbal needs two classes. The inquiry closes as enrolled.</p>
+<form method="post" action="{{ url_for('.inquiry_action', inquiry_id=item.inquiry_id, action='enroll') }}">{{ csrf() }}
+  <div class="table-responsive"><table class="table table-sm align-middle"><thead><tr><th>Student name</th><th>Graduates</th><th>Target</th><th>Class</th><th>Second class (optional)</th><th>Hall of Fame consent</th></tr></thead><tbody>
+  {% for n in (1, 2, 3) %}<tr>
+    <td><input class="form-control form-control-sm" name="full_name{{ n }}" aria-label="Student {{ n }} name" maxlength="100"{{ ' required' if n == 1 }}></td>
+    <td><input class="form-control form-control-sm w-code" type="number" name="grad_year{{ n }}" aria-label="Student {{ n }} graduation year" min="2020" max="2040"{{ ' required' if n == 1 }}></td>
+    <td><input class="form-control form-control-sm w-code" type="number" name="target_score{{ n }}" aria-label="Student {{ n }} target score" min="400" max="1600" step="10"></td>
+    <td><select class="form-select form-select-sm" name="class{{ n }}" aria-label="Student {{ n }} class"{{ ' required' if n == 1 }}>{{ class_options(classes) }}</select></td>
+    <td><select class="form-select form-select-sm" name="extra{{ n }}" aria-label="Student {{ n }} second class">{{ class_options(classes) }}</select></td>
+    <td><input class="form-check-input" type="checkbox" name="hof_consent{{ n }}" aria-label="Student {{ n }} Hall of Fame consent"></td></tr>{% endfor %}</tbody></table></div>
+  <button class="btn btn-primary mt-3">Enroll</button></form></div>{% endif %}
+{% endblock %}
