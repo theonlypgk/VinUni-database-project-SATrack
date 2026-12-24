@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf %}
+{% block title %}Staff login{% endblock %}
+{% block content %}
+<div class="panel mx-auto" style="max-width: 24rem">
+  <h1>Staff login</h1>
+  <form method="post">{{ csrf() }}
+    <label class="form-label" for="username">Username</label>
+    <input class="form-control mb-3" id="username" name="username" autocomplete="username" required autofocus>
+    <label class="form-label" for="password">Password</label>
+    <input class="form-control mb-3" id="password" name="password" type="password" autocomplete="current-password" required>
+    <button class="btn btn-primary w-100">Log in</button>
+  </form>
+</div>
+{% endblock %}
