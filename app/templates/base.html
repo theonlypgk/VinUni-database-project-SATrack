@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SATrack{% endblock %}</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+{% macro link(endpoint, label) %}<a class="nav-link{{ ' active' if request.endpoint == endpoint and (request.view_args or {}).get('name') == kwargs.get('name') }}" href="{{ url_for(endpoint, **kwargs) }}">{{ label }}</a>{% endmacro %}
+<nav class="navbar px-3 py-2 mb-4">
+  <div class="d-flex flex-wrap align-items-center gap-3 w-100">
+    <a class="fw-bold fs-5" href="{{ url_for('public.home') }}">SATrack</a>
+    {% if g.user %}
+      {% if 'admin' in g.user.roles %}<div class="d-flex flex-wrap align-items-center"><span class="nav-group">Admin</span>
+        {{ link('admin.dashboard', 'Reports') }}{{ link('admin.inquiries', 'Assign') }}{{ link('admin.classes', 'Classes') }}
+        {{ link('admin.lists', 'Courses', name='courses') }}{{ link('admin.lists', 'Channels', name='channels') }}
+        {{ link('admin.lists', 'Question types', name='question-types') }}{{ link('admin.hall_of_fame', 'Hall of Fame') }}{{ link('admin.users', 'Accounts') }}</div>{% endif %}
+      {% if 'consultant' in g.user.roles %}<div class="d-flex flex-wrap align-items-center"><span class="nav-group">Consultant</span>
+        {{ link('consultant.inquiries', 'Inquiries') }}{{ link('consultant.students', 'Enrollment') }}</div>{% endif %}
+      {% if 'tutor' in g.user.roles %}<div class="d-flex flex-wrap align-items-center"><span class="nav-group">Tutor</span>
+        {{ link('tutor.students', 'Progress') }}{{ link('tutor.classes', 'My classes') }}{{ link('tutor.tests', 'Practice sets') }}</div>{% endif %}
+      <form class="ms-auto d-flex align-items-center gap-2" method="post" action="{{ url_for('auth.logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <span class="navbar-text py-0">{{ g.user.username }}</span>
+        <button class="btn btn-sm btn-outline-light">Log out</button>
+      </form>
+    {% else %}
+      <a class="ms-auto btn btn-sm btn-outline-light" href="{{ url_for('auth.login') }}">Staff login</a>
+    {% endif %}
+  </div>
+</nav>
+<main class="container-xl pb-5">
+  {% for category, message in get_flashed_messages(with_categories=true) %}
+    <div class="alert alert-{{ category }} py-2" role="alert">{{ message }}</div>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</main>
+{% block charts %}{% endblock %}
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

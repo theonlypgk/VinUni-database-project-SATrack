@@ -1,0 +1,16 @@
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+{% macro status(value) %}<span class="status status-{{ value }}">{{ value | replace("_", " ") }}</span>{% endmacro %}
+{% macro pager(page, pages, total) %}
+<div class="d-flex justify-content-between align-items-center mt-3">
+  <span class="text-secondary small">{{ "{:,}".format(total) }} found, page {{ page }} of {{ pages }}</span>
+  <span>
+    {% set rest = request.args.to_dict() %}{% set _ = rest.pop('page', none) %}
+    {% if page > 1 %}<a class="btn btn-sm btn-outline-secondary" href="{{ url_for(request.endpoint, page=page - 1, **rest) }}">Previous</a>{% endif %}
+    {% if page < pages %}<a class="btn btn-sm btn-outline-secondary" href="{{ url_for(request.endpoint, page=page + 1, **rest) }}">Next</a>{% endif %}
+  </span>
+</div>
+{% endmacro %}
+{% macro class_value(c) %}{{ c.course_id }}|{{ c.start_date.isoformat() }}|{{ c.section_no }}{% endmacro %}
+{% macro class_name(c) %}{{ c.course_name }}, {{ c.start_date | day }}{% if c.section_no > 1 %}, section {{ c.section_no }}{% endif %}{% endmacro %}
+{% macro class_options(classes) %}<option value="">Choose a class</option>
+{% for c in classes %}<option value="{{ class_value(c) }}">{{ class_name(c) }} ({{ c.tutor }}, {{ c.seats_left }} left, {{ "{:,}".format(c.fee) }} VND)</option>{% endfor %}{% endmacro %}
