@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf, pager %}
+{% block title %}Choose Hall of Fame{% endblock %}
+{% block content %}<h1>Hall of Fame</h1><p class="text-secondary">Students with an official result whose family agreed. Choose who appears on the public page.</p>
+<div class="panel"><table class="table table-sm align-middle"><thead><tr><th>Latest test</th><th>Student</th><th class="num">Superscore</th><th>Public page</th><th></th></tr></thead><tbody>
+{% for s in students %}<tr><td>{{ s.latest | day }}</td><td>{{ s.full_name }}</td><td class="num fw-bold">{{ s.superscore }}</td><td>{{ 'shown' if s.hof_visible else 'hidden' }}</td>
+  <td class="text-end"><form class="inline" method="post">{{ csrf() }}<input type="hidden" name="student_id" value="{{ s.student_id }}"><input type="hidden" name="action" value="{{ 'hide' if s.hof_visible else 'show' }}"><button class="btn btn-sm btn-{{ 'outline-secondary' if s.hof_visible else 'primary' }}">{{ 'Hide' if s.hof_visible else 'Show' }}</button></form></td></tr>
+{% else %}<tr><td colspan="5">No official results yet.</td></tr>{% endfor %}</tbody></table>{{ pager(page, pages, total) }}</div>{% endblock %}

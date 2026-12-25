@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf, status %}
+{% block title %}Assign inquiries{% endblock %}
+{% block content %}<h1>Open inquiries</h1><p>{% for s in staff %}<span class="me-3">{{ s.username }}: {{ s.open_now }} of {{ s.max_open_inquiries }}</span>{% endfor %}</p>
+<div class="panel"><table class="table table-sm align-middle"><thead><tr><th>Date</th><th>Contact</th><th>Channel</th><th>Status</th><th>Consultant</th><th>Assign to</th><th></th></tr></thead><tbody>
+{% for i in inquiries %}<tr{% if not i.assigned_to and i.age > 1 %} class="late"{% endif %}><td>{{ i.inquired_on | day }}</td><td>{{ i.full_name }}</td><td>{{ i.channel_name }}</td><td>{{ status(i.status) }}</td><td>{{ i.consultant or ('waiting ' ~ i.age ~ (' day' if i.age == 1 else ' days')) }}</td>
+  <td><form class="d-flex gap-2" method="post">{{ csrf() }}<input type="hidden" name="inquiry_id" value="{{ i.inquiry_id }}"><select class="form-select form-select-sm w-short" name="user_id" aria-label="Consultant" required><option value="">Choose</option>{% for s in staff if s.user_id != i.assigned_to %}<option value="{{ s.user_id }}">{{ s.username }}</option>{% endfor %}</select><button class="btn btn-sm btn-primary">Assign</button></form></td>
+  <td class="text-end"><form class="inline" method="post" data-confirm="Delete this inquiry? Use this only for an entry made by mistake.">{{ csrf() }}<input type="hidden" name="action" value="delete"><input type="hidden" name="inquiry_id" value="{{ i.inquiry_id }}"><button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>
+{% else %}<tr><td colspan="7">Nothing is open.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}
