@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% from "_macros.html" import csrf %}
+{% block title %}Practice sets{% endblock %}
+{% macro type_options(selected=none) %}{% for section, label in (('verbal', 'Verbal (Reading and Writing)'), ('math', 'Math')) %}<optgroup label="{{ label }}">{% for t in types if t.section == section %}<option value="{{ t.type_id }}"{{ ' selected' if t.type_id == selected }}>{{ t.type_name }}{{ ' (group)' if t.category == 'group' }}</option>{% endfor %}</optgroup>{% endfor %}{% endmacro %}
+{% block content %}<h1>Practice sets</h1>
+<form class="panel d-flex flex-wrap gap-2 align-items-end"><div><label class="form-label" for="q">Name starts with</label><input class="form-control" id="q" name="q" value="{{ request.args.get('q', '') }}"></div>
+  <div><label class="form-label" for="type">Question type</label><select class="form-select" id="type" name="type"><option value="">Any</option>{{ type_options(request.args.get('type') | int) }}</select></div><button class="btn btn-primary">Search</button></form>
+<div class="panel"><h2>Add a set</h2><form class="row g-2" method="post">{{ csrf() }}<input type="hidden" name="action" value="add">
+  <div class="col-md-5"><input class="form-control" name="test_name" aria-label="Name" placeholder="Name" maxlength="120" required></div>
+  <div class="col-md-4"><select class="form-select" name="type_id" aria-label="Question type" required>{{ type_options() }}</select></div>
+  <div class="col-md-2"><input class="form-control" type="number" name="num_questions" aria-label="Questions" placeholder="Questions" min="1" max="100" required></div><div class="col-md-1"><button class="btn btn-primary">Add</button></div></form></div>
+<div class="panel"><p class="text-secondary">Once a student has attempted a set, only its name can change.</p><div class="table-responsive"><table class="table table-sm align-middle"><thead><tr><th>Name</th><th>Type</th><th>Questions</th><th></th><th class="num">Attempts</th><th class="num">Error rate</th><th></th></tr></thead><tbody>
+{% for t in tests %}{% set f = 'edit-' ~ t.test_id %}<tr><td><input class="form-control form-control-sm" form="{{ f }}" name="test_name" aria-label="Name" value="{{ t.test_name }}" maxlength="120" required></td>
+  <td>{% if t.attempts %}{{ t.type_name }}<input type="hidden" form="{{ f }}" name="type_id" value="{{ t.type_id }}">{% else %}<select class="form-select form-select-sm" form="{{ f }}" name="type_id" aria-label="Question type">{{ type_options(t.type_id) }}</select>{% endif %}</td>
+  <td><input class="form-control form-control-sm w-code" form="{{ f }}" type="number" name="num_questions" aria-label="Questions" min="1" max="100" value="{{ t.num_questions }}"{{ ' readonly' if t.attempts }}></td>
+  <td><form id="{{ f }}" method="post">{{ csrf() }}<input type="hidden" name="action" value="edit"><input type="hidden" name="test_id" value="{{ t.test_id }}"><button class="btn btn-sm btn-outline-secondary">Save</button></form></td>
+  <td class="num">{{ t.attempts }}</td><td class="num">{{ t.error_pct ~ '%' if t.error_pct is not none }}</td>
+  <td>{% if not t.attempts %}<form method="post" data-confirm="Delete this set?">{{ csrf() }}<input type="hidden" name="action" value="delete"><input type="hidden" name="test_id" value="{{ t.test_id }}"><button class="btn btn-sm btn-outline-danger">Delete</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="7">No sets match.</td></tr>{% endfor %}</tbody></table></div></div>{% endblock %}

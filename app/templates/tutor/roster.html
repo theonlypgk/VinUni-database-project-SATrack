@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% from "_macros.html" import class_name, status %}
+{% block title %}{{ class_name(item) }}{% endblock %}
+{% block content %}<h1>{{ class_name(item) }}</h1><p>Taught by {{ item.tutor }}. {{ item.enrolled }} of {{ item.max_size }} seats taken.</p>
+<div class="panel"><table class="table table-sm"><thead><tr><th>Student</th><th class="num">Target</th><th>Enrolled</th><th>Status</th></tr></thead><tbody>
+{% for s in students %}<tr><td><a href="{{ url_for('.student', student_id=s.student_id) }}">{{ s.full_name }}</a></td><td class="num">{{ s.target_score or '' }}</td><td>{{ s.enrolled_on | day }}</td><td>{{ status(s.status) }}</td></tr>
+{% else %}<tr><td colspan="4">No students yet.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}
