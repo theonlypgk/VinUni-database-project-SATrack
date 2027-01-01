@@ -200,7 +200,7 @@ The project has five activities, plus security requirements. For each one, this 
 ### Activity 5: final presentation
 
 - Work: a demonstration of 10 to 15 minutes covering CRUD, reports and admin functions, and a response to peer feedback.
-- Output: slides and the final report, due 27 December, and the presentation on 28 December. The answers to the peer review are in section 9 of the design document.
+- Output: slides and the final report, due 1 January 2027, and the presentation on 11 January 2027. The answers to the peer review are in section 9 of the design document.
 - Proof: the website, following the walkthrough below.
 
 ### Demo walkthrough on the website
@@ -256,7 +256,7 @@ The full design, with requirements, business rules, normalization and the reason
 - The app uses five MySQL accounts, one per kind of work, each with only the rights it needs.
 - Phone numbers and emails are encrypted with `aes_encrypt`. The key stays in `.env`, which git ignores.
 - Passwords are salted SHA-256 hashes. A production system would use bcrypt.
-- Every query is a prepared statement, and every form carries a CSRF token.
+- Ordinary queries are prepared statements, and the MySQL connector escapes the values of procedure calls. Every form that changes data carries a CSRF token.
 
 ## Project layout
 
